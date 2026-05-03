@@ -1,0 +1,16 @@
+{
+  "inimigo": {
+    "nome": "Ganon Sombrio",
+    "vidaMaxima": 150,
+    "forca": 22,
+    "armadura": 10
+  },
+  "jogador": {
+    "vidaMaxima": 150,
+    "forca": 20,
+    "armadura": 25,
+    "staminaMax": 50,
+    "manaMaxima": 80,
+    "flechas": 20
+  }
+}

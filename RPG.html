@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPG Zelda SNES - Batalha</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1e2f; color: #fff; text-align: center; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: #2a2a40; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    .battle-arena { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .character { width: 45%; background: #3f3f5a; padding: 15px; border-radius: 8px; }
+    .health-bar-bg { width: 100%; background: #555; border-radius: 5px; margin: 10px 0; overflow: hidden; height: 20px;}
+    .health-bar-fill { height: 100%; background: #e74c3c; width: 100%; transition: width 0.3s; }
+    .resource-bar-bg { width: 100%; background: #555; border-radius: 5px; margin: 5px 0; overflow: hidden; height: 15px;}
+    .resource-bar-fill { height: 100%; background: #3498db; width: 100%; transition: width 0.3s; }
+    .stamina-fill { background: #f1c40f; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    button { padding: 10px 20px; font-size: 16px; font-weight: bold; cursor: pointer; border: none; border-radius: 5px; background: #2ecc71; color: white; transition: 0.2s; }
+    button:hover { background: #27ae60; }
+    button:disabled { background: #7f8c8d; cursor: not-allowed; }
+    .btn-special { background: #e67e22; }
+    .btn-special:hover { background: #d35400; }
+    .btn-heal { background: #9b59b6; }
+    .btn-heal:hover { background: #8e44ad; }
+    #log { background: #111; padding: 15px; border-radius: 5px; height: 150px; overflow-y: auto; font-family: monospace; text-align: left; margin-top: 20px; color: #00ff00;}
+    .class-selector { margin-bottom: 20px; }
+    select { padding: 10px; font-size: 16px; border-radius: 5px; }
+    #restart-container { justify-content: center; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Batalha Épica</h1>
+  
+  <div class="class-selector" id="setup-screen">
+    <label for="class-select">Escolha sua Classe:</label>
+    <select id="class-select">
+      <option value="Guerreiro">Guerreiro</option>
+      <option value="Mago">Mago</option>
+      <option value="Arqueiro">Arqueiro</option>
+      <option value="Arqueiro Arcano">Arqueiro Arcano</option>
+      <option value="Cavaleiro">Cavaleiro</option>
+    </select>
+    <button onclick="iniciarJogo()">Iniciar Batalha</button>
+  </div>
+
+  <div class="battle-arena" id="arena" style="display: none;">
+    <div class="character" id="player-stats">
+      <h2 id="p-nome">Jogador</h2>
+      <p>HP: <span id="p-hp-text"></span></p>
+      <div class="health-bar-bg"><div class="health-bar-fill" id="p-hp-bar"></div></div>
+      <p id="p-resource-label">Recurso: <span id="p-resource-text"></span></p>
+      <div class="resource-bar-bg"><div class="resource-bar-fill" id="p-resource-bar"></div></div>
+      <p>Curas Restantes: <span id="p-curas">3</span></p>
+    </div>
+
+    <div class="character" id="enemy-stats">
+      <h2 id="e-nome">Ganon</h2>
+      <p>HP: <span id="e-hp-text"></span></p>
+      <div class="health-bar-bg"><div class="health-bar-fill" id="e-hp-bar"></div></div>
+    </div>
+  </div>
+
+  <div class="actions" id="action-buttons" style="display: none;">
+    <!-- Botões serão gerados dinamicamente via JS -->
+  </div>
+
+  <div id="restart-container" style="display: none; margin-top: 20px;">
+    <button id="restart-btn" onclick="reiniciarJogo()" style="background: #3498db;">Reiniciar Jogo</button>
+  </div>
+
+  <div id="log">Aguardando início da batalha...</div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
